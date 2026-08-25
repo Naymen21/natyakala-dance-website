@@ -690,6 +690,8 @@
   }
   .trial-form h3{font-size:26px;margin-bottom:6px;}
   .trial-form .formsub{font-size:13.5px;color:var(--ivory-dim);margin-bottom:34px;}
+  .trial-form .formsub a,
+  #formError a{color:var(--ivory);text-decoration:none;border-bottom:1px solid var(--line);}
   .field{margin-bottom:24px;}
   .field label{
     display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
@@ -1095,7 +1097,7 @@
       <div class="trial-form-wrap">
         <form class="trial-form rise" id="trialForm" novalidate>
           <h3>Sign up for your first class</h3>
-          <p class="formsub">Sona Nair receives your request directly and replies within two working days. Fees are discussed after she contacts you.</p>
+          <p class="formsub">Sona Nair receives your request directly and replies within two working days. Fees are discussed after she contacts you. To reach her sooner, call or text <a href="tel:+18137487086">813-748-7086</a>.</p>
 
           <div class="field" data-f>
             <label for="f-name">Name of student <b>*</b></label>
@@ -1152,6 +1154,7 @@
           <div class="form-foot">
             <button class="btn solid" type="submit" id="submitBtn" data-cursor="Send">Send request</button>
             <p class="cooldown-msg" id="cooldownMsg">A request was already sent from this device recently. Please wait an hour before sending another.</p>
+            <p class="cooldown-msg" id="formError">That didn't send. Please try again, or call or text Sona at <a href="tel:+18137487086">813-748-7086</a>.</p>
           </div>
 
           <div class="form-success" id="formSuccess">
@@ -1176,6 +1179,7 @@
 <footer>
   <span>© Natyakala Dance Group</span>
   <span>Minneapolis, MN</span>
+  <span><a href="tel:+18137487086" data-cursor="Call">813-748-7086</a> · <a href="mailto:sona.natyakala@gmail.com" data-cursor="Email">sona.natyakala@gmail.com</a></span>
   <span>
     <a href="https://www.instagram.com/natyakaladanceschool/" target="_blank" rel="noopener" data-cursor="Follow">Instagram</a> ·
     <a href="https://www.facebook.com/people/Natyakala-Dance-School/61593490527398/" target="_blank" rel="noopener" data-cursor="Follow">Facebook</a>
@@ -1634,6 +1638,13 @@ window.NK_EVENTS = {
 
   /* ---------- Trial form ---------- */
   var form = document.getElementById('trialForm');
+  /* Form delivery. FormSubmit relays the POST straight to Sona's inbox, so the
+     site stays static: no server of ours, no API key in the page. The address
+     has to be activated once, by clicking the link FormSubmit emails on the
+     first real submission. Replacing the address with FormSubmit's hashed
+     alias keeps it out of the page source. */
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/sona.natyakala@gmail.com';
+  var SONA_PHONE = '813-748-7086';
   var expSub = document.getElementById('expSub');
   var expRadios = document.getElementById('expRadios');
   var loadedAt = Date.now();
@@ -1691,14 +1702,47 @@ window.NK_EVENTS = {
     }
     if(!validate()) return;
     var btn = document.getElementById('submitBtn');
+    var errEl = document.getElementById('formError');
+    errEl.style.display = 'none';
     btn.disabled = true; btn.textContent = 'Sending…';
-    setTimeout(function(){   // production: POST to the form endpoint here
+
+    var trained = form.experience.value === 'yes';
+    var payload = {
+      _subject: 'New class signup: ' + form.student_name.value.trim(),
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: form.email.value.trim(),
+      _autoresponse: 'Thank you for signing up with Natyakala Dance School. '
+        + 'Sona Nair has your details and will contact you within two working days '
+        + 'to arrange your first class. Fees are discussed when she gets in touch. '
+        + 'If you need her sooner, call or text ' + SONA_PHONE + '.',
+      'Student name': form.student_name.value.trim(),
+      'Age': form.student_age.value.trim(),
+      'Prior dance experience': trained ? 'Yes' : 'No',
+      'How long they trained': trained ? form.experience_duration.value.trim() : '—',
+      'Where they trained': trained ? form.experience_where.value.trim() : '—',
+      'Email': form.email.value.trim(),
+      'Phone': form.phone.value.trim()
+    };
+
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function(data){
+      if(String(data.success) !== 'true') throw new Error(data.message || 'send failed');
       localStorage.setItem('nk_trial_last', Date.now());
       Array.prototype.forEach.call(form.children, function(el){
         if(!el.classList.contains('form-success')) el.style.display='none';
       });
       document.getElementById('formSuccess').classList.add('show');
-    }, 900);
+    })['catch'](function(){
+      btn.disabled = false; btn.textContent = 'Send request';
+      errEl.style.display = 'block';
+    });
   });
 })();
 </script>
