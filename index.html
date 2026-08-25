@@ -690,6 +690,7 @@
     color:var(--ivory-dim);margin-bottom:8px;
   }
   .field label b{color:var(--bronze-bright);font-weight:400;}
+  .field label .hint{text-transform:none;letter-spacing:0;opacity:.62;font-size:11.5px;}
   .field input,.field select{
     width:100%;background:var(--ink);border:1px solid var(--line);border-radius:3px;
     color:var(--ivory);padding:14px 16px;font-size:15px;font-family:var(--font-body);
@@ -757,11 +758,11 @@
 </svg>
 
 <div id="intro">
-  <div class="mark" role="img" aria-label="Natyakala — Nataraja mark">
+  <div class="mark" role="img" aria-label="Natyakala Nataraja mark">
     <i class="mark-ring"></i><i class="mark-fig"></i>
   </div>
   <div class="word">Natyakala</div>
-  <div class="pct" id="pct">Lighting the stage — 0%</div>
+  <div class="pct" id="pct">Loading 0%</div>
 </div>
 <div class="curtain"><i></i><i></i></div>
 
@@ -770,7 +771,7 @@
 
 <header id="siteHeader">
   <a class="brand" href="#home" data-cursor="Home">
-    <span class="mark solid" role="img" aria-label="Natyakala — Nataraja mark"></span>
+    <span class="mark solid" role="img" aria-label="Natyakala Nataraja mark"></span>
     <span class="logo">natya<em>kala</em></span>
   </a>
   <nav id="siteNav">
@@ -805,7 +806,7 @@
 
   <section id="hero">
     <canvas id="petals"></canvas>
-    <div class="video-slot">Video slot — replace with muted performance montage loop</div>
+    <div class="video-slot">Video slot: replace with muted performance montage loop</div>
     <div class="arch" data-mplx="24"></div>
     <div class="hero-trio">
       <div class="t-all" data-mplx="10" data-plx="-0.02"></div>
@@ -814,11 +815,11 @@
     <div class="orn dotgrid" style="width:200px;height:140px;right:8%;top:14%;" data-plx="-0.08"></div>
     <div class="wrap hero-inner" data-mplx="-10">
       <span class="eyebrow">Minneapolis · Est. 2017</span>
-      <h1>The discipline of stillness, <em>the art of movement.</em></h1>
-      <p class="lede">Natyakala Dance School carries forward the Bharatanatyam lineage of Kalakshetra and Kalamandalam under director Sona Nair — training dancers in the temple traditions of South India.</p>
+      <h1>Bharatanatyam and Kerala classical dance, <em>taught in Minneapolis.</em></h1>
+      <p class="lede">Natyakala Dance School teaches Bharatanatyam in the Kalakshetra and Kalamandalam styles. Director Sona Nair trained in both, and also teaches Mohiniyattam and Kathakali.</p>
       <div class="cta-row">
-        <a class="btn solid" data-cursor="Begin" href="#trial">Request a trial class</a>
-        <a class="btn ghost" data-cursor="View" href="#forms">Explore the forms</a>
+        <a class="btn solid" data-cursor="Begin" href="#trial">Sign up for your first class</a>
+        <a class="btn ghost" data-cursor="View" href="#forms">See the dance forms</a>
       </div>
     </div>
     <div class="scroll-cue"><i></i>Scroll</div>
@@ -826,27 +827,33 @@
 
   <section id="performed" class="band marquee-section">
     <div class="wrap" style="text-align:center;">
-      <span class="kicker" style="margin-bottom:0;">Stages we've graced</span>
+      <span class="kicker" style="margin-bottom:0;">Where we've performed</span>
     </div>
     <div class="marquee" aria-label="Venues and organizations Natyakala has performed for">
       <div class="marquee-track">
         <div class="mq-group">
+          <span class="mq-item">Ordway Theater</span>
+          <span class="mq-item">Flint Hills Family Festival</span>
+          <span class="mq-item">International Children's Festival</span>
+          <span class="mq-item">Minnesota History Center</span>
+          <span class="mq-item">Landmark Center</span>
           <span class="mq-item">Indian Association of Minnesota</span>
           <span class="mq-item">Mayo Clinic</span>
-          <span class="mq-item">Ordway Children's Festival</span>
           <span class="mq-item">Asia Fest</span>
-          <span class="mq-item">Minnesota History Center</span>
           <span class="mq-item">Star Tribune</span>
           <span class="mq-item">Festival of Nations</span>
           <span class="mq-item">Minnesota State Fair</span>
           <span class="mq-item">Hindu Society of Minnesota</span>
         </div>
         <div class="mq-group" aria-hidden="true">
+          <span class="mq-item">Ordway Theater</span>
+          <span class="mq-item">Flint Hills Family Festival</span>
+          <span class="mq-item">International Children's Festival</span>
+          <span class="mq-item">Minnesota History Center</span>
+          <span class="mq-item">Landmark Center</span>
           <span class="mq-item">Indian Association of Minnesota</span>
           <span class="mq-item">Mayo Clinic</span>
-          <span class="mq-item">Ordway Children's Festival</span>
           <span class="mq-item">Asia Fest</span>
-          <span class="mq-item">Minnesota History Center</span>
           <span class="mq-item">Star Tribune</span>
           <span class="mq-item">Festival of Nations</span>
           <span class="mq-item">Minnesota State Fair</span>
@@ -860,8 +867,8 @@
     <div class="orn ring" style="width:300px;height:300px;left:-110px;top:14%;" data-plx="0.09"></div>
     <div class="wrap">
       <span class="kicker">What's next</span>
-      <h2 class="reveal-h" data-reveal>Where we dance next</h2>
-      <p class="sub">Come and watch the students on stage. Every date below is open to the public — no ticket needed unless noted.</p>
+      <h2 class="reveal-h" data-reveal>Upcoming performances</h2>
+      <p class="sub">Come watch the students perform. Every date below is open to the public. No ticket needed unless noted.</p>
       <div id="eventsBody" class="rise"></div>
     </div>
   </section>
@@ -875,14 +882,16 @@
         <span class="kicker">The Director</span>
         <h2 class="reveal-h" data-reveal>Sona Nair</h2>
         <div class="bio rise" style="margin-top:26px;">
-          <p>Sona Nair founded Natyakala in 2017, bringing a training lineage that runs through the gurus of Kalakshetra and Kalamandalam. She began dancing at five years old, and her repertoire has since grown to include Mohiniyattam, Kuchipudi, Kathakali, Ottamthullal and Theyyam alongside her core practice in Bharatanatyam.</p>
-          <p>Now based in Minneapolis, she directs Natyakala's students with the same rigor she trained under — treating each adavu and mudra as a discipline passed hand to hand, not just performed.</p>
+          <p>Sona Nair is a performing artist, classical dancer, choreographer and educator. She began dancing at five and trained under eminent Kalakshetra and Kalamandalam gurus, with Bharatanatyam as her core practice. She also performs and teaches Mohiniyattam, Kuchipudi, Kathakali, Ottamthullal and contemporary work.</p>
+          <p>She founded the Natyakala Dance Group in 2017 to promote Indian classical dance and cultural exchange through performances, training programs and community collaborations. As a teacher and composer she has mentored many dancers through their formal dance graduation and on into performance careers.</p>
+          <p>She has performed across North America, India and Singapore, and has conceptualized and directed large-scale productions of more than 100 performers. In Minnesota her work supports community events, fundraisers and nonprofit initiatives, with performances at the Ordway Theater, Flint Hills Family Festival, Minnesota History Center, Landmark Center and the International Children's Festival.</p>
+          <p>Sona holds two postgraduate degrees, an M.Phil in Economics and a Bachelor of Education. She is based in Minneapolis.</p>
         </div>
         <div class="laurels rise">
-          <div><strong>Kalathilakam</strong>Kerala State honour for classical dance</div>
+          <div><strong>Kalathilakam</strong>Star Performer award, M.G. University</div>
           <div><strong>Gold Medalist</strong>Kerala State dance competition</div>
-          <div><strong>5+ forms</strong>Bharatanatyam, Mohiniyattam, Kuchipudi, Kathakali, Theyyam</div>
-          <div><strong>Since 2017</strong>Director, Natyakala Dance Group</div>
+          <div><strong>100+ dancers</strong>Largest production she has directed</div>
+          <div><strong>Since 2017</strong>Founder, Natyakala Dance Group</div>
         </div>
       </div>
     </div>
@@ -892,7 +901,7 @@
     <div class="orn dotgrid" style="width:240px;height:160px;left:4%;top:8%;" data-plx="0.07"></div>
     <div class="wrap">
       <span class="kicker">Curriculum</span>
-      <h2 class="reveal-h" data-reveal>Three classical traditions, one temple lineage.</h2>
+      <h2 class="reveal-h" data-reveal>Three classical traditions</h2>
       <div class="forms-row">
         <div class="form-card rise" data-card style="--fig:var(--form-bg-bharata);">
           <div class="cutout">
@@ -901,7 +910,7 @@
           <span class="origin">Tamil Nadu · Temple origin</span>
           <h3>Bharatanatyam</h3>
           <p class="hook">Formalized into its present repertoire by the Tanjavur Quartet, and carried outside the temple after the 1910 performance ban was overturned.</p>
-          <div class="more"><p>Banned from public performance by colonial decree in 1910, Bharatanatyam was reclaimed through 20th-century protest and expanded onto secular stages worldwide — now performed as pure technique, narrative, and fusion alike.</p></div>
+          <div class="more"><p>Banned from public performance by colonial decree in 1910, Bharatanatyam was reclaimed through 20th-century protest and moved onto secular stages worldwide. It is now performed as pure technique, as narrative, and in fusion work.</p></div>
           <div class="toggle">Read more +</div>
         </div>
         <div class="form-card rise" data-card style="--fig:var(--form-bg-mohini);">
@@ -910,8 +919,8 @@
           </div>
           <span class="origin">Kerala · Lasya style</span>
           <h3>Mohiniyattam</h3>
-          <p class="hook">A solo, feminine, lasya-style dance sung in Manipravalam — Malayalam woven with Sanskrit — and rebuilt by poet Vallathol Narayana Menon.</p>
-          <div class="more"><p>Codified in the 18th century, ridiculed and banned under colonial rule from 1931, Mohiniyattam's revival became a point of pride for Kerala's own classical identity in the 20th century.</p></div>
+          <p class="hook">A solo lasya-style dance sung in Manipravalam, a mix of Malayalam and Sanskrit. Poet Vallathol Narayana Menon led its revival.</p>
+          <div class="more"><p>Codified in the 18th century, then ridiculed and banned under colonial rule from 1931. Its 20th-century revival made it a point of pride for Kerala's classical identity.</p></div>
           <div class="toggle">Read more +</div>
         </div>
         <div class="form-card rise" data-card style="--fig:var(--form-bg-kathakali);">
@@ -933,7 +942,7 @@
     <div class="wrap">
       <span class="kicker">In Performance</span>
       <h2 class="reveal-h" data-reveal>Gallery</h2>
-      <p class="sub">A glimpse of recitals, performances and rehearsals — the full album lives on its own page.</p>
+      <p class="sub">Photos from recitals, performances and rehearsals. The full album is on its own page.</p>
       <div class="gal-grid rise" id="previewGrid"></div>
       <div class="gal-more">
         <a class="btn ghost" href="#full-gallery" data-cursor="View all">View the full gallery →</a>
@@ -967,7 +976,7 @@
               <div class="testi-ava"></div>
               <div><strong>Anita Krishnan</strong><span>Adult beginner student</span></div>
             </div>
-            <p class="testi-quote">I started at 34 assuming it was too late. Two years in, I performed at the spring recital — the studio makes room for adults to be beginners with dignity.</p>
+            <p class="testi-quote">I started at 34 assuming it was too late. Two years in, I performed at the spring recital. The adult batch means you learn beside other beginners your own age.</p>
           </div>
           <div class="testi-stat">
             <div class="big">40+</div>
@@ -981,7 +990,7 @@
               <div class="testi-ava"></div>
               <div><strong>Meera & Josh Patel</strong><span>Arangetram family, 2024</span></div>
             </div>
-            <p class="testi-quote">The arangetram preparation was two years of real mentorship — not just choreography, but history, music, and stagecraft. It changed how our daughter carries herself.</p>
+            <p class="testi-quote">The arangetram preparation took two years and covered choreography, history, music and stagecraft. It changed how our daughter carries herself.</p>
           </div>
           <div class="testi-stat">
             <div class="big">2017</div>
@@ -996,9 +1005,9 @@
   <section id="contact">
     <div class="wrap">
       <span class="kicker">Enroll</span>
-      <h2>Begin your first class this month.</h2>
-      <p class="sub">Trial classes open for all ages and levels — no prior training required.</p>
-      <a class="btn solid" data-cursor="Begin" href="#trial">Request a trial class</a>
+      <h2>Sign up for your first class</h2>
+      <p class="sub">Classes are open to all levels from age 4 upward. No prior training required.</p>
+      <a class="btn solid" data-cursor="Begin" href="#trial">Sign up for your first class</a>
     </div>
   </section>
 </main>
@@ -1026,9 +1035,9 @@
   <div class="page-head band">
     <div class="orn dotgrid" style="width:220px;height:150px;right:8%;top:24%;" data-plx="-0.06"></div>
     <div class="wrap">
-      <span class="kicker">Trial Class</span>
-      <h1>Take your first step onto the stage.</h1>
-      <p class="sub">One trial session, no commitment — meet Sona Nair, feel the rhythm of a real class, and see if the practice calls to you.</p>
+      <span class="kicker">Sign Up</span>
+      <h1>Sign up for your first class</h1>
+      <p class="sub">Send your details and Sona Nair will contact you to arrange your first class. Fees are discussed once she gets in touch.</p>
     </div>
   </div>
 
@@ -1041,28 +1050,30 @@
           <span class="tag">For children</span>
           <h3>Young dancers</h3>
           <ul>
-            <li><strong>Discipline that transfers</strong> — focus, memory and posture built through adavu drills carry into school and sport.</li>
-            <li><strong>Cultural grounding</strong> — students learn the stories, music and language behind each piece, not just the steps.</li>
-            <li><strong>Stage confidence</strong> — every student performs; recitals are part of the curriculum from the first year.</li>
-            <li><strong>A clear path</strong> — structured levels from first steps through arangetram, under one guru's eye.</li>
+            <li><strong>Discipline that transfers.</strong> Focus, memory and posture built through adavu drills carry into school and sport.</li>
+            <li><strong>Cultural grounding.</strong> Students learn the stories, music and language behind each piece, not just the steps.</li>
+            <li><strong>Stage time at real venues.</strong> Students have performed at the Ordway Theater, Minnesota History Center, Landmark Center, the Minnesota State Fair and the International Children's Festival.</li>
+            <li><strong>Certificates that count.</strong> Students earn a certificate at each completed level, useful on resumes and college applications.</li>
+            <li><strong>A clear path.</strong> Structured levels from first steps through arangetram, taught by one teacher throughout.</li>
           </ul>
         </div>
         <div class="benefit-col rise">
           <span class="tag">For adults</span>
           <h3>Adult beginners &amp; returners</h3>
           <ul>
-            <li><strong>Never too late</strong> — dedicated adult batches mean you learn beside peers, not children.</li>
-            <li><strong>Fitness with meaning</strong> — a full-body practice of stamina, balance and grace, rooted in an art form.</li>
-            <li><strong>Reconnection</strong> — for many students, a way back to a heritage they grew up around or are discovering fresh.</li>
-            <li><strong>Performance optional</strong> — join the annual showcase, or simply train for the practice itself.</li>
+            <li><strong>Never too late.</strong> Separate adult batches mean you learn beside peers, not children.</li>
+            <li><strong>Real exercise.</strong> A full-body practice that builds stamina, balance and posture.</li>
+            <li><strong>A way into the culture.</strong> Many students come to it as heritage they grew up around, or as something new.</li>
+            <li><strong>Arangetram is open to you too.</strong> Adult students can work toward and complete a full arangetram, same as the children.</li>
+            <li><strong>Performing is optional.</strong> Join the annual showcase, or just train.</li>
           </ul>
         </div>
       </div>
 
       <div class="trial-form-wrap">
         <form class="trial-form rise" id="trialForm" novalidate>
-          <h3>Request your trial class</h3>
-          <p class="formsub">Sona Nair receives your request directly and replies within two working days.</p>
+          <h3>Sign up for your first class</h3>
+          <p class="formsub">Sona Nair receives your request directly and replies within two working days. Fees are discussed after she contacts you.</p>
 
           <div class="field" data-f>
             <label for="f-name">Name of student <b>*</b></label>
@@ -1071,9 +1082,9 @@
           </div>
 
           <div class="field" data-f>
-            <label for="f-age">Age of student <b>*</b></label>
-            <input id="f-age" name="student_age" type="number" min="3" max="99" inputmode="numeric" required>
-            <p class="err">Please enter an age between 3 and 99.</p>
+            <label for="f-age">Age of student <b>*</b> <span class="hint">minimum age 4</span></label>
+            <input id="f-age" name="student_age" type="number" min="4" max="99" inputmode="numeric" required>
+            <p class="err">Please enter an age between 4 and 99. The minimum age is 4.</p>
           </div>
 
           <div class="field" data-f>
@@ -1118,12 +1129,11 @@
 
           <div class="form-foot">
             <button class="btn solid" type="submit" id="submitBtn" data-cursor="Send">Send request</button>
-            <p class="cooldown-msg" id="cooldownMsg">A request was already sent from this device recently — please wait an hour before sending another.</p>
-            <p class="form-note">Your details go only to Sona Nair — never shared or sold. One request per device per hour; she can pause incoming notifications at any time from her private admin switch.</p>
+            <p class="cooldown-msg" id="cooldownMsg">A request was already sent from this device recently. Please wait an hour before sending another.</p>
           </div>
 
           <div class="form-success" id="formSuccess">
-            <div class="mark solid" role="img" aria-label="Natyakala — Nataraja mark"></div>
+            <div class="mark solid" role="img" aria-label="Natyakala Nataraja mark"></div>
             <h4>Request received</h4>
             <p>A confirmation is on its way to your email, and Sona Nair has been notified. She'll reach out within two working days.</p>
           </div>
@@ -1147,7 +1157,6 @@
   <span>Instagram · YouTube · Facebook</span>
 </footer>
 
-<p class="note">Concept demo — gallery photos are Sona Nair's real album; image slots (director background, portrait, dancer cutouts), the map embed, hero video and form delivery remain wired as placeholders for the production build.</p>
 
 <script>
 /* Gallery source. Images live in a PUBLIC Supabase Storage bucket, so the page
@@ -1169,16 +1178,16 @@ window.NK_GALLERY = {
 
    sample:true draws the "sample listings" badge. Set it to false once these are real. */
 window.NK_EVENTS = {
-  sample: true,
+  sample: false,
   items: [
-    { date:'2026-09-19', time:'6:00 PM', title:'Onam Celebration',
-      venue:'Hindu Society of Minnesota', city:'Maple Grove, MN',
-      note:'Our senior students open the evening with a Mohiniyattam set, followed by the junior Bharatanatyam group.',
+    { date:'2026-09-02', time:'1:00 PM to 2:30 PM', title:'Minnesota State Fair',
+      venue:'Minnesota State Fairgrounds', city:'Saint Paul, MN',
+      note:'Natyakala students perform as part of the fair program. Fair admission applies.',
       link:'#trial' },
-    { date:'2026-10-24', time:'2:00 PM', title:'Autumn Recital',
-      venue:'Minnesota History Center', city:'Saint Paul, MN' },
-    { date:'2026-12-05', time:'5:30 PM', title:'Deepavali Showcase',
-      venue:'Indian Association of Minnesota', city:'Minneapolis, MN' },
+    { date:'2026-09-12', time:'12:00 PM', title:'Onam Celebration',
+      venue:'Hopkins High School', city:'Minnetonka, MN' },
+    { date:'2026-11-01', time:'4:30 PM', title:'Diwali Show',
+      venue:'Hindu Mandir', city:'Maple Grove, MN' },
   ]
 };
 </script>
@@ -1209,7 +1218,7 @@ window.NK_EVENTS = {
   (function tick(now){
     now = now || performance.now();
     var p = Math.min(1,(now-t0)/DURATION);
-    pctEl.textContent = 'Lighting the stage — ' + Math.floor(p*100) + '%';
+    pctEl.textContent = 'Loading ' + Math.floor(p*100) + '%';
     if(p<1) requestAnimationFrame(tick); else finishIntro();
   })();
   /* rAF pauses in background tabs — guarantee the intro always completes */
@@ -1405,7 +1414,7 @@ window.NK_EVENTS = {
 
     var html = '';
     if(cfg.sample && items.length) {
-      html += '<span class="ev-badge">Sample listings — replace before sharing</span>';
+      html += '<span class="ev-badge">Sample listings. Replace before sharing.</span>';
     }
 
     if(!items.length){
@@ -1598,7 +1607,7 @@ window.NK_EVENTS = {
     }
     check(form.student_name, form.student_name.value.trim().length>1);
     var age = parseInt(form.student_age.value,10);
-    check(form.student_age, age>=3 && age<=99);
+    check(form.student_age, age>=4 && age<=99);
     var expChosen = !!form.experience.value;
     setInvalid(expRadios.closest('[data-f]'), !expChosen);
     if(!expChosen){ bad=true; if(!firstBad) firstBad=expRadios.querySelector('input'); }
@@ -1640,6 +1649,25 @@ window.NK_EVENTS = {
       document.getElementById('formSuccess').classList.add('show');
     }, 900);
   });
+})();
+</script>
+
+<script>
+/* Deters casual inspection: blocks right-click, the devtools shortcuts and
+   view-source. Client-side only, so it stops a curious visitor, not anyone
+   who opens devtools before the page loads or turns JavaScript off. */
+(function(){
+  function stop(e){ e.preventDefault(); e.stopPropagation(); return false; }
+  document.addEventListener('contextmenu', stop, true);
+  document.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase();
+    var mod = e.ctrlKey || e.metaKey;
+    if(k === 'f12') return stop(e);                               // devtools
+    if(mod && e.shiftKey && ['i','j','c','k','e'].indexOf(k) > -1) return stop(e);
+    if(mod && e.altKey && ['i','j','c','u'].indexOf(k) > -1) return stop(e); // mac
+    if(mod && (k === 'u' || k === 's')) return stop(e);            // view-source, save
+  }, true);
+  document.addEventListener('dragstart', stop, true);
 })();
 </script>
 </body>
