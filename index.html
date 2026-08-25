@@ -814,7 +814,7 @@
     <div class="orn ring" style="width:340px;height:340px;left:-120px;top:18%;" data-plx="0.12"></div>
     <div class="orn dotgrid" style="width:200px;height:140px;right:8%;top:14%;" data-plx="-0.08"></div>
     <div class="wrap hero-inner" data-mplx="-10">
-      <span class="eyebrow">Minneapolis · Est. 2017</span>
+      <span class="eyebrow">Minneapolis · Est. 2007</span>
       <h1>Bharatanatyam and Kerala classical dance, <em>taught in Minneapolis.</em></h1>
       <p class="lede">Natyakala Dance School teaches Bharatanatyam in the Kalakshetra and Kalamandalam styles. Director Sona Nair trained in both, and also teaches Mohiniyattam and Kathakali.</p>
       <div class="cta-row">
@@ -844,6 +844,12 @@
           <span class="mq-item">Festival of Nations</span>
           <span class="mq-item">Minnesota State Fair</span>
           <span class="mq-item">Hindu Society of Minnesota</span>
+          <span class="mq-item">KHNA Global Convention</span>
+          <span class="mq-item">Carleton University</span>
+          <span class="mq-item">Wayzata Public Schools</span>
+          <span class="mq-item">Ohmkaram, St. Louis</span>
+          <span class="mq-item">3M</span>
+          <span class="mq-item">Medtronic</span>
         </div>
         <div class="mq-group" aria-hidden="true">
           <span class="mq-item">Ordway Theater</span>
@@ -858,6 +864,12 @@
           <span class="mq-item">Festival of Nations</span>
           <span class="mq-item">Minnesota State Fair</span>
           <span class="mq-item">Hindu Society of Minnesota</span>
+          <span class="mq-item">KHNA Global Convention</span>
+          <span class="mq-item">Carleton University</span>
+          <span class="mq-item">Wayzata Public Schools</span>
+          <span class="mq-item">Ohmkaram, St. Louis</span>
+          <span class="mq-item">3M</span>
+          <span class="mq-item">Medtronic</span>
         </div>
       </div>
     </div>
@@ -883,15 +895,15 @@
         <h2 class="reveal-h" data-reveal>Sona Nair</h2>
         <div class="bio rise" style="margin-top:26px;">
           <p>Sona Nair is a performing artist, classical dancer, choreographer and educator. She began dancing at five and trained under eminent Kalakshetra and Kalamandalam gurus, with Bharatanatyam as her core practice. She also performs and teaches Mohiniyattam, Kuchipudi, Kathakali, Ottamthullal and contemporary work.</p>
-          <p>She founded the Natyakala Dance Group in 2017 to promote Indian classical dance and cultural exchange through performances, training programs and community collaborations. As a teacher and composer she has mentored many dancers through their formal dance graduation and on into performance careers.</p>
+          <p>She founded the Natyakala Dance Group in 2007 to promote Indian classical dance and cultural exchange through performances, training programs and community collaborations. As a teacher and composer she has mentored many dancers through their formal dance graduation and on into performance careers.</p>
           <p>She has performed across North America, India and Singapore, and has conceptualized and directed large-scale productions of more than 100 performers. In Minnesota her work supports community events, fundraisers and nonprofit initiatives, with performances at the Ordway Theater, Flint Hills Family Festival, Minnesota History Center, Landmark Center and the International Children's Festival.</p>
           <p>Sona holds two postgraduate degrees, an M.Phil in Economics and a Bachelor of Education. She is based in Minneapolis.</p>
         </div>
         <div class="laurels rise">
-          <div><strong>Kalathilakam</strong>Star Performer award, M.G. University</div>
-          <div><strong>Gold Medalist</strong>Kerala State dance competition</div>
-          <div><strong>100+ dancers</strong>Largest production she has directed</div>
-          <div><strong>Since 2017</strong>Founder, Natyakala Dance Group</div>
+          <div><strong>Kalaimagal Award</strong>For achievement in the performing arts</div>
+          <div><strong>Kalathilakam</strong>Star Performer, M.G. University</div>
+          <div><strong>Gold Medal</strong>Awarded by the Kerala State Government</div>
+          <div><strong>Since 2007</strong>Founder, Natyakala Dance Group</div>
         </div>
       </div>
     </div>
@@ -993,7 +1005,7 @@
             <p class="testi-quote">The arangetram preparation took two years and covered choreography, history, music and stagecraft. It changed how our daughter carries herself.</p>
           </div>
           <div class="testi-stat">
-            <div class="big">2017</div>
+            <div class="big">2007</div>
             <div class="cap">training Minneapolis dancers since</div>
             <a class="story-btn" href="#full-gallery" data-cursor="Read">Read the story →</a>
           </div>
@@ -1164,7 +1176,19 @@
    manifest.json is a list of {n: filename, w, h}; thumb/ feeds the grid and
    full/ feeds the lightbox. */
 window.NK_GALLERY = {
-  base: 'https://ezrzwjzyetpusijwditl.supabase.co/storage/v1/object/public/gallery/'
+  base: 'https://ezrzwjzyetpusijwditl.supabase.co/storage/v1/object/public/gallery/',
+  /* Landing-page mosaic, newest performances first. Six filenames from
+     manifest.json, in slot order (big, wide, small, square, wide, wide).
+     Any name not in the manifest is skipped; empty the list and the mosaic
+     falls back to the first six photos in the archive. */
+  preview: [
+    '069-20260813-164228-2.jpg',
+    '063-20260801-154501-3.jpg',
+    '065-20260809-090109-2.jpg',
+    '064-20260808-191914.jpg',
+    '067-20260813-162940-1-2.jpg',
+    '068-20260813-163508-1.jpg'
+  ]
 };
 
 /* ---------------- UPCOMING EVENTS — edit this block, nothing else ----------------
@@ -1472,17 +1496,31 @@ window.NK_EVENTS = {
   function thumbURL(p){ return GAL.base + 'thumb/' + p.n; }
   function fullURL(p){ return GAL.base + 'full/' + p.n; }
 
-  /* Landing preview: bento mosaic of the first six */
+  /* Landing preview: bento mosaic. NK_GALLERY.preview names the six photos to
+     feature; anything missing from the manifest is dropped and the remaining
+     slots fall back to the head of the archive. */
   var previewGrid = document.getElementById('previewGrid');
   var bento = ['a','b','c','d','e','f'];
+  function previewPhotos(){
+    var picked = [];
+    (GAL.preview || []).forEach(function(name){
+      for(var i=0;i<PHOTOS.length;i++){
+        if(PHOTOS[i].n === name){ picked.push(PHOTOS[i]); return; }
+      }
+    });
+    for(var i=0;i<PHOTOS.length && picked.length<6;i++){
+      if(picked.indexOf(PHOTOS[i]) === -1) picked.push(PHOTOS[i]);
+    }
+    return picked.slice(0,6);
+  }
   function renderPreview(){
     if(!previewGrid) return;
     previewGrid.innerHTML='';
-    PHOTOS.slice(0,6).forEach(function(p,idx){
+    previewPhotos().forEach(function(p,idx){
       var d=document.createElement('div');
       d.className='gal-item '+bento[idx];
       d.setAttribute('data-cursor','View');
-      d.setAttribute('data-full', idx);
+      d.setAttribute('data-full', PHOTOS.indexOf(p));   /* lightbox indexes the full archive, not the slot */
       d.style.backgroundImage="url('"+thumbURL(p)+"')";
       d.style.backgroundSize='cover';
       d.style.backgroundPosition='center';
